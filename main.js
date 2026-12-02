@@ -1,11 +1,14 @@
-// Mapa: Equal Earth ajustado al tamaño de #map, con zoom y paneo
+// Mapa: Equal Earth ajustado al tamaño de #map, con zoom, paneo, hover y clic
 
 const contenedor = d3.select("#map");
+const panel = d3.select("#panel");
 
 const svg = contenedor.append("svg")
   .attr("width", "100%")
   .attr("height", "100%")
   .style("display", "block");
+
+const etiqueta = contenedor.append("div").attr("id", "etiqueta");
 
 const capaMapa = svg.append("g");
 const capaPaises = capaMapa.append("g");
@@ -16,9 +19,6 @@ const path = d3.geoPath(proyeccion);
 
 // Piezas que comparten iso3 con un país del proyecto pero no son ese país
 const ADM0_EXCLUIDOS = ["IOA", "ATC"]; // Territorios del Océano Índico y Ashmore y Cartier (AUS)
-
-const COLOR_PAIS = "#8a7f63";
-const COLOR_OTRO = "#4a463d";
 
 // Países del proyecto con polígono menor a este valor reciben además un punto
 const UMBRAL_PUNTO_KM2 = 1000;
@@ -60,6 +60,53 @@ function areaKm2(feature) {
   return d3.geoArea(feature) * RADIO_TIERRA_KM * RADIO_TIERRA_KM;
 }
 
+// --- Etiqueta con el nombre ---
+
+function mostrarEtiqueta(evento, d) {
+  const [x, y] = d3.pointer(evento, contenedor.node());
+  etiqueta
+    .text(d.properties.nombre)
+    .style("left", (x + 12) + "px")
+    .style("top", (y + 12) + "px")
+    .style("display", "block");
+}
+
+function ocultarEtiqueta() {
+  etiqueta.style("display", "none");
+}
+
+// --- Selección y ficha ---
+
+function seleccionar(evento, d) {
+  const iso3 = d.properties.iso3;
+  capaMapa.selectAll(".seleccionado").classed("seleccionado", false);
+  capaMapa.selectAll(".pais")
+    .filter(function (x) { return x.properties.iso3 === iso3; })
+    .classed("seleccionado", true)
+    .raise();
+  cargarFicha(iso3, d.properties.nombre);
+}
+
+function cargarFicha(iso3, nombre) {
+  panel.html("");
+  panel.append("p").text("Cargando " + nombre + "…");
+
+  d3.json("data/countries/" + iso3 + ".json")
+    .then(function (ficha) {
+      panel.html("");
+      panel.append("h2").text(ficha.nombre || nombre);
+      if (ficha.capital) panel.append("p").text("Capital: " + ficha.capital);
+      if (ficha.resumen) panel.append("p").text(ficha.resumen);
+    })
+    .catch(function () {
+      panel.html("");
+      panel.append("h2").text(nombre);
+      panel.append("p").text("Todavía no hay ficha para este país (" + iso3 + ").");
+    });
+}
+
+// --- Carga de datos ---
+
 Promise.all([
   d3.json("data/geo/world.topo.json"),
   d3.json("data/paises.json")
@@ -71,8 +118,7 @@ Promise.all([
     capaPaises.selectAll("path")
       .data(features)
       .join("path")
-      .attr("fill", function (d) { return esDelProyecto(d, lista) ? COLOR_PAIS : COLOR_OTRO; })
-      .style("cursor", function (d) { return esDelProyecto(d, lista) ? "pointer" : "default"; })
+      .attr("class", function (d) { return esDelProyecto(d, lista) ? "pais" : "otro"; })
       .attr("stroke", "#1b1a17")
       .attr("stroke-width", 0.5)
       .attr("vector-effect", "non-scaling-stroke");
@@ -84,11 +130,15 @@ Promise.all([
     capaPuntos.selectAll("circle")
       .data(chicos)
       .join("circle")
-      .attr("fill", COLOR_PAIS)
+      .attr("class", "pais")
       .attr("stroke", "#1b1a17")
       .attr("stroke-width", 1)
-      .attr("vector-effect", "non-scaling-stroke")
-      .style("cursor", "pointer");
+      .attr("vector-effect", "non-scaling-stroke");
+
+    capaMapa.selectAll(".pais")
+      .on("mousemove", mostrarEtiqueta)
+      .on("mouseleave", ocultarEtiqueta)
+      .on("click", seleccionar);
 
     dibujar();
 
