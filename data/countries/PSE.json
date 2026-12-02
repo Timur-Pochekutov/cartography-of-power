@@ -1,0 +1,33 @@
+{
+  "iso3": "PSE",
+  "nombre": "Palestina",
+  "nombre_oficial": "Estado de Palestina",
+  "fundacion": { "fecha": "1988-11-15", "evento": "Proclamación del Estado de Palestina por el Consejo Nacional Palestino" },
+  "superficie_km2": 6020,
+  "poblacion": { "habitantes": 5289152, "anio": 2024 },
+  "capital": "[DATO_A_VERIFICAR]",
+  "sistema_politico": "[DATO_A_VERIFICAR]",
+  "gobernante": {
+    "jefe_estado": { "nombre": "Mahmud Abás", "desde": "2005-01-15" },
+    "jefe_gobierno": { "nombre": "Mohammad Mustafa", "desde": "[DATO_A_VERIFICAR]" }
+  },
+  "alianzas_militares": [],
+  "organizaciones": ["ONU (Estado observador no miembro desde 2012)"],
+  "resumen": "Proclamado por el Consejo Nacional Palestino el 15 de noviembre de 1988. Comprende Cisjordania, incluida Jerusalén Este, y la Franja de Gaza. Desde 2012 es Estado observador no miembro de la ONU.",
+  "secciones": {
+    "militar": { "puntaje": null, "texto": "", "datos": {} },
+    "naval": { "puntaje": null, "texto": "", "datos": {} },
+    "economia": { "puntaje": null, "texto": "", "datos": {} },
+    "cultura": { "puntaje": null, "texto": "", "datos": {} },
+    "tecnologia": { "puntaje": null, "texto": "", "datos": {} }
+  },
+  "fuentes": [
+    { "campo": "fundacion", "url": "https://www.un.org/unispal/?p=187613", "consultado": "2026-12-02" },
+    { "campo": "superficie_km2", "url": "https://www.un.org/unispal/in-facts-and-figures", "consultado": "2026-12-02" },
+    { "campo": "poblacion", "url": "https://data.worldbank.org/country/PS", "consultado": "2026-12-02" },
+    { "campo": "gobernante (jefe_estado)", "url": "https://www.npr.org/2005/01/15/4286251/abbas-takes-oath-as-palestinian-president", "consultado": "2026-12-02" },
+    { "campo": "gobernante (jefe_gobierno)", "url": "https://www.aljazeera.com/news/2026/4/26/abbas-loyalists-sweep-palestine-elections-in-occupied-west-bank-gaza-city", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (ONU)", "url": "https://press.un.org/en/2012/ga11317.doc.htm", "consultado": "2026-12-02" }
+  ],
+  "actualizado": "2026-12-02"
+}
