@@ -1,5 +1,23 @@
 body { margin: 0; font-family: Georgia, serif; background: #1b1a17; color: #e8dfc8; }
 header { padding: 10px 16px; font-size: 22px; background: #2b2720; border-bottom: 2px solid #8a7340; }
 main { display: flex; height: calc(100vh - 48px); }
-#map { flex: 1; background: #2e4a5c; }
+#map { flex: 1; background: #2e4a5c; position: relative; }
 #panel { width: 320px; padding: 16px; background: #26231d; border-left: 2px solid #8a7340; overflow-y: auto; }
+
+/* Países */
+.pais { fill: #8a7f63; cursor: pointer; }
+.pais:hover { fill: #b3a47c; }
+.otro { fill: #4a463d; }
+.seleccionado { stroke: #c9a85a; stroke-width: 2px; }
+
+/* Etiqueta que sigue al mouse */
+#etiqueta {
+  position: absolute;
+  pointer-events: none;
+  padding: 3px 8px;
+  background: #26231d;
+  border: 1px solid #8a7340;
+  font-size: 14px;
+  white-space: nowrap;
+  display: none;
+}
