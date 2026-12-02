@@ -1,4 +1,4 @@
-// Mapa: Equal Earth ajustado al tamaño de #map, con zoom, paneo, hover y clic
+// Mapa: Equal Earth ajustado al tamaño de #map, con zoom, paneo, hover, clic y panel de ficha
 
 const contenedor = d3.select("#map");
 const panel = d3.select("#panel");
@@ -75,7 +75,7 @@ function ocultarEtiqueta() {
   etiqueta.style("display", "none");
 }
 
-// --- Selección y ficha ---
+// --- Selección ---
 
 function seleccionar(evento, d) {
   const iso3 = d.properties.iso3;
@@ -87,21 +87,133 @@ function seleccionar(evento, d) {
   cargarFicha(iso3, d.properties.nombre);
 }
 
+// --- Panel de ficha ---
+
+const PENDIENTE = "[DATO_A_VERIFICAR]";
+const EJES = ["Prestigio", "Industria", "Militar", "Total"];
+
+function valor(v) {
+  if (v === null || v === undefined || v === "") return "—";
+  if (v === PENDIENTE) return "a verificar";
+  return v;
+}
+
+function formatearFecha(f) {
+  if (!f || f === PENDIENTE) return valor(f);
+  const partes = f.split("-");
+  return partes.length === 3 ? partes[2] + "/" + partes[1] + "/" + partes[0] : f;
+}
+
+function formatearKm2(n) {
+  return typeof n === "number" ? n.toLocaleString("es-AR") + " km²" : valor(n);
+}
+
+function cabecera(nombre, lineas) {
+  const caja = panel.append("div").attr("class", "ficha-cabecera");
+  caja.append("div").attr("class", "bandera");
+  const textos = caja.append("div");
+  textos.append("div").attr("class", "ficha-nombre").text(nombre);
+  lineas.forEach(function (linea) {
+    if (linea) textos.append("div").attr("class", "ficha-sub").text(linea);
+  });
+}
+
+function bloque(titulo) {
+  const caja = panel.append("div").attr("class", "ficha-bloque");
+  caja.append("h3").text(titulo);
+  return caja;
+}
+
+function fila(caja, texto, dato) {
+  const f = caja.append("div").attr("class", "ficha-fila");
+  f.append("span").attr("class", "etiqueta-dato").text(texto);
+  f.append("span").attr("class", "valor-dato").text(dato);
+}
+
+function bloqueRanking() {
+  // Hasta que exista data/ranking.json, todo va con "—"
+  const tabla = bloque("Poder").append("table").attr("class", "ficha-tabla");
+  const encabezado = tabla.append("tr");
+  encabezado.append("th");
+  encabezado.append("th").text("Puntos");
+  encabezado.append("th").text("Puesto");
+  EJES.forEach(function (eje) {
+    const tr = tabla.append("tr").classed("total", eje === "Total");
+    tr.append("td").text(eje);
+    tr.append("td").attr("class", "numero").text("—");
+    tr.append("td").attr("class", "numero").text("—");
+  });
+}
+
+function bloqueDatos(ficha) {
+  const caja = bloque("Datos");
+  const estado = ficha.gobernante.jefe_estado;
+  const gobierno = ficha.gobernante.jefe_gobierno;
+
+  if (estado.nombre && estado.nombre === gobierno.nombre) {
+    fila(caja, "Jefe de Estado y de Gobierno", valor(estado.nombre));
+    fila(caja, "En el cargo desde", formatearFecha(estado.desde));
+  } else {
+    fila(caja, "Jefe de Estado", valor(estado.nombre));
+    fila(caja, "Desde", formatearFecha(estado.desde));
+    fila(caja, "Jefe de Gobierno", valor(gobierno.nombre));
+    fila(caja, "Desde", formatearFecha(gobierno.desde));
+  }
+  fila(caja, "Capital", valor(ficha.capital));
+  fila(caja, "Superficie", formatearKm2(ficha.superficie_km2));
+  fila(caja, "Fundación", formatearFecha(ficha.fundacion.fecha));
+  if (ficha.fundacion.evento) {
+    caja.append("div").attr("class", "ficha-aviso").text(ficha.fundacion.evento);
+  }
+}
+
+function bloqueAlianzas(ficha) {
+  const caja = bloque("Alianzas militares");
+  if (ficha.alianzas_militares.length) {
+    const lista = caja.append("ul").attr("class", "ficha-lista");
+    ficha.alianzas_militares.forEach(function (a) { lista.append("li").text(a); });
+  } else {
+    caja.append("div").attr("class", "ficha-aviso").text("Sin datos");
+  }
+
+  const orgs = bloque("Organizaciones");
+  orgs.append("div")
+    .attr("class", ficha.organizaciones.length ? "ficha-texto" : "ficha-aviso")
+    .text(ficha.organizaciones.length ? ficha.organizaciones.join(" · ") : "Sin datos");
+}
+
+function mostrarFicha(ficha) {
+  panel.html("");
+  cabecera(ficha.nombre, [ficha.nombre_oficial, ficha.sistema_politico]);
+  bloqueRanking();
+  bloqueDatos(ficha);
+  bloqueAlianzas(ficha);
+  if (ficha.resumen) {
+    bloque("Resumen").append("div").attr("class", "ficha-texto").text(ficha.resumen);
+  }
+  panel.append("div")
+    .attr("class", "ficha-aviso")
+    .text("Ficha actualizada: " + formatearFecha(ficha.actualizado) + " · " + ficha.fuentes.length + " fuentes");
+}
+
+function mostrarSinFicha(iso3, nombre) {
+  panel.html("");
+  cabecera(nombre, [iso3]);
+  panel.append("div")
+    .attr("class", "ficha-aviso")
+    .text("Todavía no hay ficha para este país.");
+}
+
 function cargarFicha(iso3, nombre) {
   panel.html("");
-  panel.append("p").text("Cargando " + nombre + "…");
+  panel.append("div").attr("class", "ficha-aviso").text("Cargando " + nombre + "…");
 
   d3.json("data/countries/" + iso3 + ".json")
-    .then(function (ficha) {
-      panel.html("");
-      panel.append("h2").text(ficha.nombre || nombre);
-      if (ficha.capital) panel.append("p").text("Capital: " + ficha.capital);
-      if (ficha.resumen) panel.append("p").text(ficha.resumen);
-    })
-    .catch(function () {
-      panel.html("");
-      panel.append("h2").text(nombre);
-      panel.append("p").text("Todavía no hay ficha para este país (" + iso3 + ").");
+    .then(mostrarFicha)
+    .catch(function (error) {
+      // Un 404 significa que la ficha no existe; cualquier otro error se muestra en consola
+      if (!String(error).includes("404")) console.error("Error al mostrar la ficha:", error);
+      mostrarSinFicha(iso3, nombre);
     });
 }
 
