@@ -1,0 +1,41 @@
+{
+  "iso3": "MLT",
+  "nombre": "Malta",
+  "nombre_oficial": "República de Malta",
+  "fundacion": { "fecha": "1964-09-21", "evento": "Independencia del Reino Unido (entrada en vigor de la Constitución de 1964)" },
+  "superficie_km2": 320,
+  "poblacion": { "habitantes": 568847, "anio": 2024 },
+  "capital": "La Valeta",
+  "sistema_politico": "República parlamentaria",
+  "gobernante": {
+    "jefe_estado": { "nombre": "Myriam Spiteri Debono", "desde": "2024-04-04" },
+    "jefe_gobierno": { "nombre": "Robert Abela", "desde": "2020-01-13" }
+  },
+  "alianzas_militares": [
+    "Ninguna: Estado neutral por la Constitución (art. 1.3), que prohíbe participar en alianzas militares"
+  ],
+  "organizaciones": ["ONU", "Unión Europea", "Commonwealth"],
+  "resumen": "Se independizó del Reino Unido el 21 de septiembre de 1964 y es república desde 1974. Es una república parlamentaria: el presidente tiene un rol mayormente ceremonial y el primer ministro encabeza el gobierno. Su Constitución la define como Estado neutral. Su capital es La Valeta.",
+  "secciones": {
+    "militar": { "puntaje": null, "texto": "", "datos": {} },
+    "naval": { "puntaje": null, "texto": "", "datos": {} },
+    "economia": { "puntaje": null, "texto": "", "datos": {} },
+    "cultura": { "puntaje": null, "texto": "", "datos": {} },
+    "tecnologia": { "puntaje": null, "texto": "", "datos": {} }
+  },
+  "fuentes": [
+    { "campo": "fundacion, organizaciones (Commonwealth)", "url": "https://www.Britannica.com/place/Malta/Government-and-society", "consultado": "2026-12-02" },
+    { "campo": "superficie_km2", "url": "https://data.worldbank.org/indicator/AG.SRF.TOTL.K2?locations=MT", "consultado": "2026-12-02" },
+    { "campo": "superficie_km2 (referencia: UE, 316 km²)", "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/malta_en", "consultado": "2026-12-02" },
+    { "campo": "poblacion", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=MT", "consultado": "2026-12-02" },
+    { "campo": "poblacion (referencia: NSO Malta, 574.250 a fin de 2024)", "url": "https://nso.gov.mt/wp-content/uploads/NR-122-2025.pdf", "consultado": "2026-12-02" },
+    { "campo": "capital, organizaciones (UE)", "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/malta_en", "consultado": "2026-12-02" },
+    { "campo": "sistema_politico", "url": "https://european-union.europa.eu/principles-countries-history/country-profiles/malta_uk", "consultado": "2026-12-02" },
+    { "campo": "gobernante (jefe_estado)", "url": "https://president.gov.mt/?lang=en", "consultado": "2026-12-02" },
+    { "campo": "gobernante (jefe_gobierno)", "url": "https://primeminister.gov.mt/about/", "consultado": "2026-12-02" },
+    { "campo": "gobernante (jefe_gobierno, reelección 2026)", "url": "https://www.robert-schuman.eu/en/observatoire/6826", "consultado": "2026-12-02" },
+    { "campo": "alianzas_militares", "url": "https://www.wipo.int/wipolex/en/text/195478", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (ONU)", "url": "https://research.un.org/en/unmembers/currentmembers", "consultado": "2026-12-02" }
+  ],
+  "actualizado": "2026-12-02"
+}
