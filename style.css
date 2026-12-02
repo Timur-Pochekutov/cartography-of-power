@@ -71,6 +71,13 @@ main { display: flex; height: calc(100vh - 48px); }
 .ficha-fila .etiqueta-dato { color: #c9bfa5; }
 .ficha-fila .valor-dato { text-align: right; }
 
+/* Números alineados: Georgia solo tiene cifras de estilo antiguo */
+.ficha-fila .valor-dato,
+.ficha-tabla td.numero {
+  font-family: Cambria, "Times New Roman", serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
 .ficha-lista { margin: 0; padding: 4px 8px 6px 24px; font-size: 14px; }
 .ficha-texto { padding: 6px 8px; font-size: 14px; line-height: 1.4; }
 .ficha-aviso { padding: 6px 8px; font-size: 13px; color: #c9bfa5; font-style: italic; }
