@@ -10,6 +10,23 @@ main { display: flex; height: calc(100vh - 48px); }
 .otro { fill: #4a463d; }
 .seleccionado { stroke: #c9a85a; stroke-width: 2px; }
 
+/* Capitales */
+.capital { fill: #e8dfc8; stroke: #1b1a17; pointer-events: none; }
+
+/* Selector de capas */
+#capas {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 10px 8px;
+  background: #26231d;
+  border: 1px solid #8a7340;
+  font-size: 14px;
+}
+#capas h3 { margin: 0 0 4px; font-size: 14px; font-weight: normal; color: #c9bfa5; }
+#capas label { display: block; cursor: pointer; }
+#capas input { accent-color: #8a7340; margin-right: 6px; }
+
 /* Etiqueta que sigue al mouse */
 #etiqueta {
   position: absolute;
