@@ -1,4 +1,4 @@
-// Mapa: Equal Earth ajustado al tamaño de #map
+// Mapa: Equal Earth ajustado al tamaño de #map, con zoom y paneo
 
 const contenedor = d3.select("#map");
 
@@ -12,11 +12,22 @@ const capaPaises = svg.append("g");
 const proyeccion = d3.geoEqualEarth();
 const path = d3.geoPath(proyeccion);
 
+const zoom = d3.zoom()
+  .scaleExtent([1, 12])
+  .on("zoom", function (evento) {
+    capaPaises.attr("transform", evento.transform);
+  });
+
+svg.call(zoom);
+
 function dibujar() {
   const ancho = contenedor.node().clientWidth;
   const alto = contenedor.node().clientHeight;
   proyeccion.fitExtent([[10, 10], [ancho - 10, alto - 10]], { type: "Sphere" });
   capaPaises.selectAll("path").attr("d", path);
+  zoom
+    .extent([[0, 0], [ancho, alto]])
+    .translateExtent([[0, 0], [ancho, alto]]);
 }
 
 d3.json("data/geo/world.topo.json")
@@ -27,7 +38,8 @@ d3.json("data/geo/world.topo.json")
       .join("path")
       .attr("fill", "#8a7f63")
       .attr("stroke", "#1b1a17")
-      .attr("stroke-width", 0.5);
+      .attr("stroke-width", 0.5)
+      .attr("vector-effect", "non-scaling-stroke");
     dibujar();
   })
   .catch(function (error) {
