@@ -2,16 +2,20 @@
   "iso3": "ARG",
   "nombre": "Argentina",
   "nombre_oficial": "República Argentina",
-  "fundacion": { "fecha": "1816-07-09", "evento": "Declaración de independencia de España" },
+  "fundacion": { "fecha": "1816-07-09", "evento": "Declaración de la Independencia (Congreso de Tucumán)" },
   "superficie_km2": 2780400,
   "capital": "Buenos Aires",
-  "sistema_politico": "República presidencial",
+  "sistema_politico": "República federal presidencial",
   "gobernante": {
     "jefe_estado": { "nombre": "Javier Milei", "desde": "2023-12-10" },
     "jefe_gobierno": { "nombre": "Javier Milei", "desde": "2023-12-10" }
   },
-  "alianzas": [],
-  "resumen": "Declaró su independencia de España en 1816. Es una república presidencial: el presidente es a la vez jefe de Estado y de Gobierno. Su capital es Buenos Aires.",
+  "alianzas_militares": [
+    "TIAR (Tratado Interamericano de Asistencia Recíproca)",
+    "Aliado principal extra-OTAN de EE.UU. (designación, no tratado)"
+  ],
+  "organizaciones": ["ONU", "OEA", "Mercosur", "G20"],
+  "resumen": "Declaró su independencia el 9 de julio de 1816 en el Congreso de Tucumán. Es una república federal y presidencial: el presidente es a la vez jefe de Estado y de Gobierno. Su capital es Buenos Aires.",
   "secciones": {
     "militar": { "puntaje": null, "texto": "", "datos": {} },
     "naval": { "puntaje": null, "texto": "", "datos": {} },
@@ -20,7 +24,17 @@
     "tecnologia": { "puntaje": null, "texto": "", "datos": {} }
   },
   "fuentes": [
-    { "campo": "nombre_oficial, fundacion, superficie_km2, capital, sistema_politico, gobernante", "url": "https://www.cia.gov/the-world-factbook/countries/argentina/", "consultado": "2026-12-02" }
+    { "campo": "nombre_oficial, sistema_politico", "url": "https://www.argentina.gob.ar/normativa/nacional/ley-24430-804/texto", "consultado": "2026-12-02" },
+    { "campo": "fundacion", "url": "https://www.argentina.gob.ar/node/204987", "consultado": "2026-12-02" },
+    { "campo": "superficie_km2", "url": "https://data.worldbank.org/indicator/AG.SRF.TOTL.K2?locations=AR", "consultado": "2026-12-02" },
+    { "campo": "capital", "url": "https://www.oea.org/en/member_states/member_state.asp?sCode=ARG", "consultado": "2026-12-02" },
+    { "campo": "gobernante", "url": "https://www.casarosada.gob.ar/international/latest-news", "consultado": "2026-12-02" },
+    { "campo": "alianzas_militares (TIAR)", "url": "https://oas.org/juridico/english/sigs/b-29.html", "consultado": "2026-12-02" },
+    { "campo": "alianzas_militares (extra-OTAN)", "url": "https://www.presidency.ucsb.edu/documents/memorandum-designation-argentina-major-non-nato-ally", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (ONU)", "url": "https://research.un.org/en/unmembers/currentmembers", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (OEA)", "url": "https://www.oea.org/en/member_states/member_state.asp?sCode=ARG", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (Mercosur)", "url": "https://betaweb.mercosur.int/en?p=3847", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (G20)", "url": "https://g20.org/?p=2956", "consultado": "2026-12-02" }
   ],
   "actualizado": "2026-12-02"
 }
