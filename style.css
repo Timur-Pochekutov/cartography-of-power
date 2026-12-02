@@ -21,3 +21,54 @@ main { display: flex; height: calc(100vh - 48px); }
   white-space: nowrap;
   display: none;
 }
+
+/* Panel de ficha */
+.ficha-cabecera {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  background: #2b2720;
+  border: 1px solid #8a7340;
+}
+.bandera {
+  width: 64px;
+  height: 43px;
+  flex-shrink: 0;
+  background: #1b1a17;
+  border: 1px solid #8a7340;
+}
+.ficha-nombre { font-size: 20px; text-transform: uppercase; letter-spacing: 1px; }
+.ficha-sub { font-size: 13px; color: #c9bfa5; margin-top: 2px; }
+
+.ficha-bloque { margin-top: 12px; background: #2b2720; border: 1px solid #8a7340; }
+.ficha-bloque h3 {
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 14px;
+  font-weight: normal;
+  background: #3a3328;
+  border-bottom: 1px solid #8a7340;
+}
+
+.ficha-tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ficha-tabla th { font-weight: normal; color: #c9bfa5; text-align: right; padding: 4px 8px; }
+.ficha-tabla td { padding: 3px 8px; border-top: 1px solid #3a3328; }
+.ficha-tabla td.numero { text-align: right; }
+.ficha-tabla tr.total td { border-top: 1px solid #8a7340; font-weight: bold; }
+
+.ficha-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  font-size: 14px;
+  border-top: 1px solid #3a3328;
+}
+.ficha-fila:first-of-type { border-top: none; }
+.ficha-fila .etiqueta-dato { color: #c9bfa5; }
+.ficha-fila .valor-dato { text-align: right; }
+
+.ficha-lista { margin: 0; padding: 4px 8px 6px 24px; font-size: 14px; }
+.ficha-texto { padding: 6px 8px; font-size: 14px; line-height: 1.4; }
+.ficha-aviso { padding: 6px 8px; font-size: 13px; color: #c9bfa5; font-style: italic; }
