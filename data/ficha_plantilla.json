@@ -4,6 +4,7 @@
   "nombre_oficial": "",
   "fundacion": { "fecha": "", "evento": "" },
   "superficie_km2": null,
+  "poblacion": { "habitantes": null, "anio": null },
   "capital": "",
   "sistema_politico": "",
   "gobernante": {
