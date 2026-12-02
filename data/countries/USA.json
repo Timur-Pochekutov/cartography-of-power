@@ -1,0 +1,47 @@
+{
+  "iso3": "USA",
+  "nombre": "Estados Unidos",
+  "nombre_oficial": "Estados Unidos de América",
+  "fundacion": { "fecha": "1776-07-04", "evento": "Declaración de Independencia (Segundo Congreso Continental)" },
+  "superficie_km2": 9831510,
+  "poblacion": { "habitantes": 340110988, "anio": 2024 },
+  "capital": "Washington D. C.",
+  "sistema_politico": "República federal presidencial",
+  "gobernante": {
+    "jefe_estado": { "nombre": "Donald Trump", "desde": "2025-01-20" },
+    "jefe_gobierno": { "nombre": "Donald Trump", "desde": "2025-01-20" }
+  },
+  "alianzas_militares": [
+    "OTAN (miembro fundador, 1949)",
+    "TIAR (Tratado Interamericano de Asistencia Recíproca)",
+    "ANZUS (con Australia y Nueva Zelanda, 1951)",
+    "Tratado de Defensa Mutua con Filipinas (1951)",
+    "Tratado de Defensa Mutua con Corea del Sur (1953)",
+    "Tratado de Cooperación y Seguridad Mutua con Japón (1960)",
+    "Tratado de Defensa Colectiva del Sudeste Asiático (Pacto de Manila, 1954)"
+  ],
+  "organizaciones": ["ONU", "OEA", "OCDE", "G20"],
+  "resumen": "Declaró su independencia de Gran Bretaña el 4 de julio de 1776. Es una república federal y presidencial: el presidente es a la vez jefe de Estado y de Gobierno. Su capital es Washington D. C.",
+  "secciones": {
+    "militar": { "puntaje": null, "texto": "", "datos": {} },
+    "naval": { "puntaje": null, "texto": "", "datos": {} },
+    "economia": { "puntaje": null, "texto": "", "datos": {} },
+    "cultura": { "puntaje": null, "texto": "", "datos": {} },
+    "tecnologia": { "puntaje": null, "texto": "", "datos": {} }
+  },
+  "fuentes": [
+    { "campo": "fundacion", "url": "https://www.archives.gov/milestone-documents/declaration-of-Independence", "consultado": "2026-12-02" },
+    { "campo": "superficie_km2", "url": "https://data.worldbank.org/indicator/AG.SRF.TOTL.K2?locations=US", "consultado": "2026-12-02" },
+    { "campo": "poblacion", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=US", "consultado": "2026-12-02" },
+    { "campo": "gobernante", "url": "https://www.whitehouse.gov/", "consultado": "2026-12-02" },
+    { "campo": "alianzas_militares (OTAN)", "url": "https://www.nato.int/cps/en/natohq/topics_52044.htm", "consultado": "2026-12-02" },
+    { "campo": "alianzas_militares (TIAR)", "url": "https://oas.org/juridico/english/sigs/b-29.html", "consultado": "2026-12-02" },
+    { "campo": "alianzas_militares (ANZUS, Filipinas, Corea del Sur, Japón)", "url": "https://lieber.westpoint.edu/tale-tenacity-tensions-ambiguity-mutual-defense-treaties-defense-groupings-indo-pacific/", "consultado": "2026-12-02" },
+    { "campo": "alianzas_militares (Pacto de Manila)", "url": "https://www.atlanticcouncil.org/in-depth-research-reports/report/entangling-alliances-europe-the-united-states-asia-and-the-risk-of-a-new-1914/", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (ONU)", "url": "https://research.un.org/en/unmembers/currentmembers", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (OEA)", "url": "https://www.oas.org/consejo/memstates.asp", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (OCDE)", "url": "https://oecd.org/unitedstates/", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (G20)", "url": "https://g20.org/?p=2956", "consultado": "2026-12-02" }
+  ],
+  "actualizado": "2026-12-02"
+}
