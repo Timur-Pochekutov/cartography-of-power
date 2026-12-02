@@ -32,9 +32,11 @@ main { display: flex; height: calc(100vh - 48px); }
   border: 1px solid #8a7340;
 }
 .bandera {
+  display: block;
   width: 64px;
-  height: 43px;
+  height: 48px;
   flex-shrink: 0;
+  object-fit: cover;
   background: #1b1a17;
   border: 1px solid #8a7340;
 }
