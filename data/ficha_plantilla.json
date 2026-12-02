@@ -1,0 +1,24 @@
+{
+  "iso3": "",
+  "nombre": "",
+  "nombre_oficial": "",
+  "fundacion": { "fecha": "", "evento": "" },
+  "superficie_km2": null,
+  "capital": "",
+  "sistema_politico": "",
+  "gobernante": {
+    "jefe_estado": { "nombre": "", "desde": "" },
+    "jefe_gobierno": { "nombre": "", "desde": "" }
+  },
+  "alianzas": [],
+  "resumen": "",
+  "secciones": {
+    "militar": { "puntaje": null, "texto": "", "datos": {} },
+    "naval": { "puntaje": null, "texto": "", "datos": {} },
+    "economia": { "puntaje": null, "texto": "", "datos": {} },
+    "cultura": { "puntaje": null, "texto": "", "datos": {} },
+    "tecnologia": { "puntaje": null, "texto": "", "datos": {} }
+  },
+  "fuentes": [ { "campo": "", "url": "", "consultado": "AAAA-MM-DD" } ],
+  "actualizado": "AAAA-MM-DD"
+}
