@@ -108,6 +108,12 @@ function formatearKm2(n) {
   return typeof n === "number" ? n.toLocaleString("es-AR") + " km²" : valor(n);
 }
 
+function formatearPoblacion(p) {
+  if (typeof p.habitantes !== "number") return valor(p.habitantes);
+  const texto = p.habitantes.toLocaleString("es-AR");
+  return p.anio ? texto + " (" + p.anio + ")" : texto;
+}
+
 function cabecera(nombre, lineas) {
   const caja = panel.append("div").attr("class", "ficha-cabecera");
   caja.append("div").attr("class", "bandera");
@@ -161,6 +167,7 @@ function bloqueDatos(ficha) {
   }
   fila(caja, "Capital", valor(ficha.capital));
   fila(caja, "Superficie", formatearKm2(ficha.superficie_km2));
+  fila(caja, "Población", formatearPoblacion(ficha.poblacion));
   fila(caja, "Fundación", formatearFecha(ficha.fundacion.fecha));
   if (ficha.fundacion.evento) {
     caja.append("div").attr("class", "ficha-aviso").text(ficha.fundacion.evento);
