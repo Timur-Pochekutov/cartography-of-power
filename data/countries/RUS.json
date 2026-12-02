@@ -1,0 +1,43 @@
+{
+  "iso3": "RUS",
+  "nombre": "Rusia",
+  "nombre_oficial": "Federación de Rusia",
+  "fundacion": { "fecha": "1991-12-25", "evento": "La RSFS de Rusia adopta el nombre de Federación de Rusia (disolución de la URSS)" },
+  "superficie_km2": 17098250,
+  "poblacion": { "habitantes": 143533851, "anio": 2024 },
+  "capital": "Moscú",
+  "sistema_politico": "República federal semipresidencial",
+  "gobernante": {
+    "jefe_estado": { "nombre": "Vladímir Putin", "desde": "2012-05-07" },
+    "jefe_gobierno": { "nombre": "Mijaíl Mishustin", "desde": "2020-01-16" }
+  },
+  "alianzas_militares": [
+    "OTSC (Organización del Tratado de Seguridad Colectiva)",
+    "Tratado de Asociación Estratégica Integral con Corea del Norte (2024, cláusula de defensa mutua)"
+  ],
+  "organizaciones": ["ONU", "BRICS", "OCS", "Unión Económica Euroasiática", "G20"],
+  "resumen": "Adoptó el nombre de Federación de Rusia el 25 de diciembre de 1991, durante la disolución de la URSS. Es una república federal con un presidente que es jefe de Estado y un primer ministro que encabeza el gobierno. Su capital es Moscú.",
+  "secciones": {
+    "militar": { "puntaje": null, "texto": "", "datos": {} },
+    "naval": { "puntaje": null, "texto": "", "datos": {} },
+    "economia": { "puntaje": null, "texto": "", "datos": {} },
+    "cultura": { "puntaje": null, "texto": "", "datos": {} },
+    "tecnologia": { "puntaje": null, "texto": "", "datos": {} }
+  },
+  "fuentes": [
+    { "campo": "fundacion", "url": "https://www.prlib.ru/en/node/619792", "consultado": "2026-12-02" },
+    { "campo": "superficie_km2", "url": "https://data.worldbank.org/indicator/AG.SRF.TOTL.K2?locations=RU", "consultado": "2026-12-02" },
+    { "campo": "poblacion", "url": "https://data.worldbank.org/country/russian-federation", "consultado": "2026-12-02" },
+    { "campo": "capital, sistema_politico", "url": "https://www.refworld.org/sites/default/files/2025-05/constitution_in_english_0.pdf", "consultado": "2026-12-02" },
+    { "campo": "gobernante (jefe_estado)", "url": "https://www.pbs.org/newshour/world/putin-begins-new-six-year-term-as-president-with-more-power-over-russia-than-ever", "consultado": "2026-12-02" },
+    { "campo": "gobernante (jefe_gobierno)", "url": "https://interfax.com/newsroom/top-stories/119914/", "consultado": "2026-12-02" },
+    { "campo": "alianzas_militares (OTSC)", "url": "https://timesca.com/csto-without-armenia-what-keeps-yerevan-from-leaving-and-what-the-summit-means-for-central-asia/", "consultado": "2026-12-02" },
+    { "campo": "alianzas_militares (Corea del Norte)", "url": "https://www.koreajoongangdaily.com/korea/north-korea-and-russia-enact-defense-treaty-following-ratification-exchange/12464689", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (ONU)", "url": "https://research.un.org/en/unmembers/currentmembers", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (BRICS)", "url": "https://carnegieendowment.org/research/2025/03/brics-expansion-and-the-future-of-world-order-perspectives-from-member-states-partners-and-aspirants?lang=en", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (OCS)", "url": "https://sdg.iisd.org/news/shanghai-cooperation-organization-fosters-regional-global-partnership/", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (Unión Económica Euroasiática)", "url": "https://eaeunion.org/?lang=en", "consultado": "2026-12-02" },
+    { "campo": "organizaciones (G20)", "url": "https://g20.org/?p=2956", "consultado": "2026-12-02" }
+  ],
+  "actualizado": "2026-12-02"
+}
