@@ -10,7 +10,8 @@
     "jefe_estado": { "nombre": "", "desde": "" },
     "jefe_gobierno": { "nombre": "", "desde": "" }
   },
-  "alianzas": [],
+  "alianzas_militares": [],
+  "organizaciones": [],
   "resumen": "",
   "secciones": {
     "militar": { "puntaje": null, "texto": "", "datos": {} },
