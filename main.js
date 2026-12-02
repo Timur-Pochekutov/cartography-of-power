@@ -7,7 +7,9 @@ const svg = contenedor.append("svg")
   .attr("height", "100%")
   .style("display", "block");
 
-const capaPaises = svg.append("g");
+const capaMapa = svg.append("g");
+const capaPaises = capaMapa.append("g");
+const capaPuntos = capaMapa.append("g");
 
 const proyeccion = d3.geoEqualEarth();
 const path = d3.geoPath(proyeccion);
@@ -18,10 +20,19 @@ const ADM0_EXCLUIDOS = ["IOA", "ATC"]; // Territorios del Océano Índico y Ashm
 const COLOR_PAIS = "#8a7f63";
 const COLOR_OTRO = "#4a463d";
 
+// Países del proyecto con polígono menor a este valor reciben además un punto
+const UMBRAL_PUNTO_KM2 = 1000;
+const RADIO_TIERRA_KM = 6371.0088;
+const RADIO_PUNTO = 3;
+
+let escalaZoom = 1;
+
 const zoom = d3.zoom()
   .scaleExtent([1, 12])
   .on("zoom", function (evento) {
-    capaPaises.attr("transform", evento.transform);
+    escalaZoom = evento.transform.k;
+    capaMapa.attr("transform", evento.transform);
+    capaPuntos.selectAll("circle").attr("r", RADIO_PUNTO / escalaZoom);
   });
 
 svg.call(zoom);
@@ -31,6 +42,10 @@ function dibujar() {
   const alto = contenedor.node().clientHeight;
   proyeccion.fitExtent([[10, 10], [ancho - 10, alto - 10]], { type: "Sphere" });
   capaPaises.selectAll("path").attr("d", path);
+  capaPuntos.selectAll("circle")
+    .attr("cx", function (d) { return proyeccion(d3.geoCentroid(d))[0]; })
+    .attr("cy", function (d) { return proyeccion(d3.geoCentroid(d))[1]; })
+    .attr("r", RADIO_PUNTO / escalaZoom);
   zoom
     .extent([[0, 0], [ancho, alto]])
     .translateExtent([[0, 0], [ancho, alto]]);
@@ -39,6 +54,10 @@ function dibujar() {
 function esDelProyecto(feature, lista) {
   const p = feature.properties;
   return lista.has(p.iso3) && !ADM0_EXCLUIDOS.includes(p.adm0);
+}
+
+function areaKm2(feature) {
+  return d3.geoArea(feature) * RADIO_TIERRA_KM * RADIO_TIERRA_KM;
 }
 
 Promise.all([
@@ -58,10 +77,24 @@ Promise.all([
       .attr("stroke-width", 0.5)
       .attr("vector-effect", "non-scaling-stroke");
 
+    const chicos = features.filter(function (d) {
+      return esDelProyecto(d, lista) && areaKm2(d) < UMBRAL_PUNTO_KM2;
+    });
+
+    capaPuntos.selectAll("circle")
+      .data(chicos)
+      .join("circle")
+      .attr("fill", COLOR_PAIS)
+      .attr("stroke", "#1b1a17")
+      .attr("stroke-width", 1)
+      .attr("vector-effect", "non-scaling-stroke")
+      .style("cursor", "pointer");
+
     dibujar();
 
     const n = features.filter(function (d) { return esDelProyecto(d, lista); }).length;
     console.log("Polígonos del proyecto:", n, "de", features.length);
+    console.log("Microestados con punto:", chicos.length);
   })
   .catch(function (error) {
     console.error("No se pudieron cargar los datos:", error);
