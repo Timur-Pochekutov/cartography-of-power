@@ -27,6 +27,10 @@ const RADIO_TIERRA_KM = 6371.0088;
 const RADIO_PUNTO = 3;
 const RADIO_CAPITAL = 2;
 
+// Nombres de capitales: tamaño fijo en pantalla y visibles desde este zoom
+const TAMANO_NOMBRE = 11;
+const ZOOM_NOMBRES = 3;
+
 let escalaZoom = 1;
 
 const zoom = d3.zoom()
@@ -36,9 +40,18 @@ const zoom = d3.zoom()
     capaMapa.attr("transform", evento.transform);
     capaPuntos.selectAll("circle").attr("r", RADIO_PUNTO / escalaZoom);
     capaCapitales.selectAll("circle").attr("r", RADIO_CAPITAL / escalaZoom);
+    actualizarNombres();
   });
 
 svg.call(zoom);
+
+function actualizarNombres() {
+  capaCapitales.selectAll("text")
+    .attr("font-size", TAMANO_NOMBRE / escalaZoom)
+    .attr("dx", 4 / escalaZoom)
+    .attr("dy", 3.5 / escalaZoom)
+    .style("display", escalaZoom >= ZOOM_NOMBRES ? null : "none");
+}
 
 function dibujar() {
   const ancho = contenedor.node().clientWidth;
@@ -53,6 +66,10 @@ function dibujar() {
     .attr("cx", function (d) { return proyeccion(d.geometry.coordinates)[0]; })
     .attr("cy", function (d) { return proyeccion(d.geometry.coordinates)[1]; })
     .attr("r", RADIO_CAPITAL / escalaZoom);
+  capaCapitales.selectAll("text")
+    .attr("x", function (d) { return proyeccion(d.geometry.coordinates)[0]; })
+    .attr("y", function (d) { return proyeccion(d.geometry.coordinates)[1]; });
+  actualizarNombres();
   zoom
     .extent([[0, 0], [ancho, alto]])
     .translateExtent([[0, 0], [ancho, alto]]);
@@ -299,6 +316,18 @@ Promise.all([
       .attr("class", "capital")
       .attr("stroke-width", 1)
       .attr("vector-effect", "non-scaling-stroke");
+
+    capaCapitales.selectAll("text")
+      .data(capitales)
+      .join("text")
+      .text(function (d) { return d.properties.nombre; })
+      .attr("fill", "#e8dfc8")
+      .attr("stroke", "#1b1a17")
+      .attr("stroke-width", 2.5)
+      .attr("paint-order", "stroke")
+      .attr("vector-effect", "non-scaling-stroke")
+      .style("font-family", "Georgia, serif")
+      .style("pointer-events", "none");
 
     capaMapa.selectAll(".pais")
       .on("mousemove", mostrarEtiqueta)
