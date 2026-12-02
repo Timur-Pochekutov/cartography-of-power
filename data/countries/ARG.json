@@ -1,0 +1,26 @@
+{
+  "iso3": "ARG",
+  "nombre": "Argentina",
+  "nombre_oficial": "República Argentina",
+  "fundacion": { "fecha": "1816-07-09", "evento": "Declaración de independencia de España" },
+  "superficie_km2": 2780400,
+  "capital": "Buenos Aires",
+  "sistema_politico": "República presidencial",
+  "gobernante": {
+    "jefe_estado": { "nombre": "Javier Milei", "desde": "2023-12-10" },
+    "jefe_gobierno": { "nombre": "Javier Milei", "desde": "2023-12-10" }
+  },
+  "alianzas": [],
+  "resumen": "Declaró su independencia de España en 1816. Es una república presidencial: el presidente es a la vez jefe de Estado y de Gobierno. Su capital es Buenos Aires.",
+  "secciones": {
+    "militar": { "puntaje": null, "texto": "", "datos": {} },
+    "naval": { "puntaje": null, "texto": "", "datos": {} },
+    "economia": { "puntaje": null, "texto": "", "datos": {} },
+    "cultura": { "puntaje": null, "texto": "", "datos": {} },
+    "tecnologia": { "puntaje": null, "texto": "", "datos": {} }
+  },
+  "fuentes": [
+    { "campo": "nombre_oficial, fundacion, superficie_km2, capital, sistema_politico, gobernante", "url": "https://www.cia.gov/the-world-factbook/countries/argentina/", "consultado": "2026-12-02" }
+  ],
+  "actualizado": "2026-12-02"
+}
