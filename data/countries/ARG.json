@@ -4,6 +4,7 @@
   "nombre_oficial": "República Argentina",
   "fundacion": { "fecha": "1816-07-09", "evento": "Declaración de la Independencia (Congreso de Tucumán)" },
   "superficie_km2": 2780400,
+  "poblacion": { "habitantes": 45696159, "anio": 2024 },
   "capital": "Buenos Aires",
   "sistema_politico": "República federal presidencial",
   "gobernante": {
@@ -27,6 +28,8 @@
     { "campo": "nombre_oficial, sistema_politico", "url": "https://www.argentina.gob.ar/normativa/nacional/ley-24430-804/texto", "consultado": "2026-12-02" },
     { "campo": "fundacion", "url": "https://www.argentina.gob.ar/node/204987", "consultado": "2026-12-02" },
     { "campo": "superficie_km2", "url": "https://data.worldbank.org/indicator/AG.SRF.TOTL.K2?locations=AR", "consultado": "2026-12-02" },
+    { "campo": "poblacion", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AR", "consultado": "2026-12-02" },
+    { "campo": "poblacion (referencia: Censo 2022 INDEC, 45.892.285 censados)", "url": "https://www.indec.gob.ar/ftp/cuadros/poblacion/censo2022_redatam_aspectos_metodologicos.pdf", "consultado": "2026-12-02" },
     { "campo": "capital", "url": "https://www.oea.org/en/member_states/member_state.asp?sCode=ARG", "consultado": "2026-12-02" },
     { "campo": "gobernante", "url": "https://www.casarosada.gob.ar/international/latest-news", "consultado": "2026-12-02" },
     { "campo": "alianzas_militares (TIAR)", "url": "https://oas.org/juridico/english/sigs/b-29.html", "consultado": "2026-12-02" },
