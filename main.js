@@ -1,4 +1,4 @@
-// Mapa: Equal Earth ajustado al tamaño de #map, con zoom, paneo, hover, clic y panel de ficha
+// Mapa: Equal Earth ajustado al tamaño de #map, con zoom, paneo, hover, clic, capas y panel de ficha
 
 const contenedor = d3.select("#map");
 const panel = d3.select("#panel");
@@ -13,6 +13,7 @@ const etiqueta = contenedor.append("div").attr("id", "etiqueta");
 const capaMapa = svg.append("g");
 const capaPaises = capaMapa.append("g");
 const capaPuntos = capaMapa.append("g");
+const capaCapitales = capaMapa.append("g");
 
 const proyeccion = d3.geoEqualEarth();
 const path = d3.geoPath(proyeccion);
@@ -24,6 +25,7 @@ const ADM0_EXCLUIDOS = ["IOA", "ATC"]; // Territorios del Océano Índico y Ashm
 const UMBRAL_PUNTO_KM2 = 1000;
 const RADIO_TIERRA_KM = 6371.0088;
 const RADIO_PUNTO = 3;
+const RADIO_CAPITAL = 2;
 
 let escalaZoom = 1;
 
@@ -33,6 +35,7 @@ const zoom = d3.zoom()
     escalaZoom = evento.transform.k;
     capaMapa.attr("transform", evento.transform);
     capaPuntos.selectAll("circle").attr("r", RADIO_PUNTO / escalaZoom);
+    capaCapitales.selectAll("circle").attr("r", RADIO_CAPITAL / escalaZoom);
   });
 
 svg.call(zoom);
@@ -46,6 +49,10 @@ function dibujar() {
     .attr("cx", function (d) { return proyeccion(d3.geoCentroid(d))[0]; })
     .attr("cy", function (d) { return proyeccion(d3.geoCentroid(d))[1]; })
     .attr("r", RADIO_PUNTO / escalaZoom);
+  capaCapitales.selectAll("circle")
+    .attr("cx", function (d) { return proyeccion(d.geometry.coordinates)[0]; })
+    .attr("cy", function (d) { return proyeccion(d.geometry.coordinates)[1]; })
+    .attr("r", RADIO_CAPITAL / escalaZoom);
   zoom
     .extent([[0, 0], [ancho, alto]])
     .translateExtent([[0, 0], [ancho, alto]]);
@@ -59,6 +66,30 @@ function esDelProyecto(feature, lista) {
 function areaKm2(feature) {
   return d3.geoArea(feature) * RADIO_TIERRA_KM * RADIO_TIERRA_KM;
 }
+
+// --- Selector de capas ---
+
+const CAPAS = [
+  { id: "capitales", texto: "Capitales", grupo: capaCapitales, visible: true }
+];
+
+function crearSelectorCapas() {
+  const caja = contenedor.append("div").attr("id", "capas");
+  caja.append("h3").text("Capas");
+  CAPAS.forEach(function (capa) {
+    const etiquetaCapa = caja.append("label");
+    etiquetaCapa.append("input")
+      .attr("type", "checkbox")
+      .property("checked", capa.visible)
+      .on("change", function () {
+        capa.grupo.style("display", this.checked ? null : "none");
+      });
+    etiquetaCapa.append("span").text(capa.texto);
+    capa.grupo.style("display", capa.visible ? null : "none");
+  });
+}
+
+crearSelectorCapas();
 
 // --- Etiqueta con el nombre ---
 
@@ -232,9 +263,10 @@ function cargarFicha(iso3, nombre) {
 
 Promise.all([
   d3.json("data/geo/world.topo.json"),
-  d3.json("data/paises.json")
+  d3.json("data/paises.json"),
+  d3.json("data/geo/capitales.topo.json")
 ])
-  .then(function ([topo, paises195]) {
+  .then(function ([topo, paises195, topoCapitales]) {
     const lista = new Set(paises195.iso3);
     const features = topojson.feature(topo, topo.objects.paises).features;
 
@@ -258,6 +290,16 @@ Promise.all([
       .attr("stroke-width", 1)
       .attr("vector-effect", "non-scaling-stroke");
 
+    const capitales = topojson.feature(topoCapitales, topoCapitales.objects.capitales).features
+      .filter(function (d) { return lista.has(d.properties.iso3); });
+
+    capaCapitales.selectAll("circle")
+      .data(capitales)
+      .join("circle")
+      .attr("class", "capital")
+      .attr("stroke-width", 1)
+      .attr("vector-effect", "non-scaling-stroke");
+
     capaMapa.selectAll(".pais")
       .on("mousemove", mostrarEtiqueta)
       .on("mouseleave", ocultarEtiqueta)
@@ -268,6 +310,7 @@ Promise.all([
     const n = features.filter(function (d) { return esDelProyecto(d, lista); }).length;
     console.log("Polígonos del proyecto:", n, "de", features.length);
     console.log("Microestados con punto:", chicos.length);
+    console.log("Capitales dibujadas:", capitales.length);
   })
   .catch(function (error) {
     console.error("No se pudieron cargar los datos:", error);
