@@ -114,9 +114,13 @@ function formatearPoblacion(p) {
   return p.anio ? texto + " (" + p.anio + ")" : texto;
 }
 
-function cabecera(nombre, lineas) {
+function cabecera(iso3, nombre, lineas) {
   const caja = panel.append("div").attr("class", "ficha-cabecera");
-  caja.append("div").attr("class", "bandera");
+  caja.append("img")
+    .attr("class", "bandera")
+    .attr("src", "data/flags/" + iso3 + ".svg")
+    .attr("alt", "Bandera de " + nombre)
+    .on("error", function () { this.style.visibility = "hidden"; });
   const textos = caja.append("div");
   textos.append("div").attr("class", "ficha-nombre").text(nombre);
   lineas.forEach(function (linea) {
@@ -191,7 +195,7 @@ function bloqueAlianzas(ficha) {
 
 function mostrarFicha(ficha) {
   panel.html("");
-  cabecera(ficha.nombre, [ficha.nombre_oficial, ficha.sistema_politico]);
+  cabecera(ficha.iso3, ficha.nombre, [ficha.nombre_oficial, ficha.sistema_politico]);
   bloqueRanking();
   bloqueDatos(ficha);
   bloqueAlianzas(ficha);
@@ -205,7 +209,7 @@ function mostrarFicha(ficha) {
 
 function mostrarSinFicha(iso3, nombre) {
   panel.html("");
-  cabecera(nombre, [iso3]);
+  cabecera(iso3, nombre, [iso3]);
   panel.append("div")
     .attr("class", "ficha-aviso")
     .text("Todavía no hay ficha para este país.");
